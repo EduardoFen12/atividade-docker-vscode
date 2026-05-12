@@ -46,6 +46,30 @@ Depois abra:
 
 [http://localhost:5001](http://localhost:5001)
 
+Observacao: se o `docker build` falhar durante o `apt-get update`, o problema pode estar
+relacionado a instabilidade temporaria do espelho do Ubuntu 24.04, e nao ao codigo da aplicacao.
+
+## Como rodar localmente
+
+Na raiz do projeto, execute:
+
+```bash
+python3 -m pip install -r app/requirements.txt
+python3 app/app.py
+```
+
+Depois abra:
+
+[http://localhost:5001](http://localhost:5001)
+
+## O que testar
+
+- Abrir a pagina principal
+- Adicionar uma nova tarefa
+- Confirmar se a tarefa aparece na lista
+- Remover uma tarefa
+- Recarregar a pagina e verificar se os dados continuam salvos no SQLite
+
 ## Como abrir no VS Code
 
 1. Instale a extensao `Dev Containers` no VS Code.
