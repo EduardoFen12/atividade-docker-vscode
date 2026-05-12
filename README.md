@@ -1,16 +1,61 @@
-# Ambiente de Desenvolvimento com Docker + VS Code
+# Flask To-Do List com Docker + VS Code Dev Container
 
-## 📚 Objetivo do Repositório
+## Objetivo do projeto
 
-Este repositório tem como objetivo disponibilizar uma stack de desenvolvimento compartilhável utilizando:
+Este projeto demonstra uma aplicacao simples de lista de tarefas usando Flask e SQLite,
+preparada para rodar com Docker e tambem dentro do VS Code Dev Containers.
+
+## Tecnologias utilizadas
 
 - Ubuntu 24.04
 - Python 3
 - Flask
 - SQLite
 - Docker
-- Visual Studio Code
+- VS Code Dev Containers
 
-A proposta é permitir que qualquer integrante da equipe consiga iniciar o ambiente de desenvolvimento de forma rápida, padronizada e sem problemas de incompatibilidade entre máquinas.
+## Estrutura principal
 
-O ambiente foi desenvolvido para funcionar integrado ao VS Code através de containers Docker, facilitando o desenvolvimento, a configuração de dependências e o compartilhamento da stack entre os membros do grupo.
+```bash
+.
+├── .devcontainer/
+│   ├── devcontainer.json
+│   └── Dockerfile
+├── app/
+│   ├── app.py
+│   ├── requirements.txt
+│   ├── database.db
+│   ├── templates/
+│   │   └── index.html
+│   └── static/
+│       └── style.css
+├── Dockerfile
+└── README.md
+```
+
+## Como rodar com Docker
+
+Na raiz do projeto, execute:
+
+```bash
+docker build -t flask-dev-env .
+docker run -p 5001:5001 flask-dev-env
+```
+
+Depois abra:
+
+[http://localhost:5001](http://localhost:5001)
+
+## Como abrir no VS Code
+
+1. Instale a extensao `Dev Containers` no VS Code.
+2. Abra a pasta do projeto.
+3. Execute o comando `Dev Containers: Reopen in Container`.
+4. No terminal do container, rode:
+
+```bash
+cd /workspace/app
+python3 app.py
+```
+
+5. Abra a aplicacao em `http://localhost:5001`.

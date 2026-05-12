@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lista de Tarefas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Lista de Tarefas</h1>
+
+      <form class="task-form" action="{{ url_for('add_task') }}" method="post">
+        <input
+          type="text"
+          name="title"
+          placeholder="Digite uma nova tarefa"
+          required
+        />
+        <button type="submit">Adicionar</button>
+      </form>
+
+      <ul class="task-list">
+        {% for task in tasks %}
+        <li>
+          <span>{{ task["title"] }}</span>
+          <a class="delete-button" href="{{ url_for('delete_task', id=task['id']) }}">Remover</a>
+        </li>
+        {% else %}
+        <li class="empty-state">Nenhuma tarefa cadastrada ainda.</li>
+        {% endfor %}
+      </ul>
+    </main>
+  </body>
+</html>
